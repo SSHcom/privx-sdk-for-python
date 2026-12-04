@@ -45,6 +45,34 @@ class AuthAPI(BasePrivXAPI):
         )
         return self._api_response(response_status, HTTPStatus.OK, data)
 
+    def search_idp_clients(
+        self,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        sort_key: Optional[str] = None,
+        sort_dir: Optional[str] = None,
+        search_payload: Optional[dict] = None,
+    ) -> PrivXAPIResponse:
+        """
+        Search identity provider clients.
+
+        The search payload accepts a ``keywords`` string containing comma
+        separated search keywords. An omitted payload sends an empty object.
+        Sort keys are id, name, client_id and idp_type.
+
+        Returns:
+            PrivXAPIResponse containing count and items on success.
+        """
+        search_params = self._get_search_params(
+            offset=offset, limit=limit, sortkey=sort_key, sortdir=sort_dir
+        )
+        response_status, data = self._http_post(
+            UrlEnum.AUTH.SEARCH_IDP_CLIENTS,
+            query_params=search_params,
+            body=get_value(search_payload, dict()),
+        )
+        return self._api_response(response_status, HTTPStatus.OK, data)
+
     def create_idp_client(self, idp_client: dict) -> PrivXAPIResponse:
         """
         Create an IDP client
