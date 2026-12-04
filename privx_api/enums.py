@@ -11,6 +11,7 @@ class AuthEnum:
     STATUS = "AUTH.STATUS"
     IDP_CLIENT = "AUTH.IDP_CLIENT"
     IDP_CLIENTS = "AUTH.IDP_CLIENTS"
+    SEARCH_IDP_CLIENTS = "AUTH.SEARCH_IDP_CLIENTS"
     REGENERATE_IDP_CLIENT = "AUTH.REGENERATE_IDP_CLIENT"
     USER_SESSIONS = "AUTH.USER_SESSIONS"
     SOURCE_SESSIONS = "AUTH.SOURCE_SESSIONS"
@@ -28,6 +29,7 @@ class AuthEnum:
         STATUS: "/auth/api/v1/status",
         IDP_CLIENT: "/auth/api/v1/idp/clients/{idp_id}",
         IDP_CLIENTS: "/auth/api/v1/idp/clients",
+        SEARCH_IDP_CLIENTS: "/auth/api/v1/idp/clients/search",
         REGENERATE_IDP_CLIENT: "/auth/api/v1/idp/clients/{idp_id}/regenerate",
         USER_SESSIONS: "/auth/api/v1/sessionstorage/users/{user_id}/sessions",
         SOURCE_SESSIONS: "/auth/api/v1/sessionstorage/sources/{source_id}/sessions",
