@@ -330,3 +330,39 @@ def test_build_request(params, exp_result):
 )
 def test_get_value(val, default_val, exp_val):
     assert get_value(val, default_val) == exp_val
+
+
+@pytest.mark.parametrize(
+    "kwargs, expected_query, expected_body",
+    [
+        ({}, {}, {}),
+        (
+            {
+                "offset": 0,
+                "limit": 20,
+                "sort_key": "client_id",
+                "sort_dir": "asc",
+                "search_payload": {"keywords": "Example,OIDC"},
+            },
+            {"offset": 0, "limit": 20, "sortkey": "client_id", "sortdir": "asc"},
+            {"keywords": "Example,OIDC"},
+        ),
+    ],
+)
+def test_search_idp_clients(kwargs, expected_query, expected_body):
+    api = PrivXAPI("", "", "", "", "")
+    assert api._get_url(UrlEnum.AUTH.SEARCH_IDP_CLIENTS) == (
+        "/auth/api/v1/idp/clients/search"
+    )
+    with mock.patch.object(
+        api, "_http_post", return_value=(HTTPStatus.OK, b'{"count": 0, "items": []}')
+    ) as post:
+        response = api.search_idp_clients(**kwargs)
+
+    post.assert_called_once_with(
+        UrlEnum.AUTH.SEARCH_IDP_CLIENTS,
+        query_params=expected_query,
+        body=expected_body,
+    )
+    assert response.ok
+    assert response.data == {"count": 0, "items": []}
